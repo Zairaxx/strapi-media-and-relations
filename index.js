@@ -4,7 +4,6 @@ const renderPage = async () => {
     let response = await axios.get(`${BASE_URL}/api/products?populate=*`);
     let products = response.data.data;
 
-
     products.forEach(product => {
         document.querySelector("#product-list").innerHTML += `
         <div class="product-container">
@@ -34,7 +33,7 @@ const createProduct = async (e) => {
             productName: document.querySelector("#name").value,
             product_description: document.querySelector("#description").value,
             price: document.querySelector("#price").value,
-            product_image: 3
+            product_image: response.data[0].id
     }
 
     await axios.post(BASE_URL + "/api/products", {
